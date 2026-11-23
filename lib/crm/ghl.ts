@@ -17,7 +17,7 @@ export type GhlHandoffConfig = {
   locationId: string;
   pipelineId: string;
   stageIds: { NEW_ENQUIRY: string; CONSULTATION_BOOKED: string };
-  fieldIds: Partial<Record<"project_type" | "lead_source" | "utm_campaign" | "ol_tracking_ref" | "preferred_language" | "opportunity_tracking_ref", string>>;
+  fieldIds: Partial<Record<"project_type" | "lead_source" | "utm_campaign" | "ol_tracking_ref" | "preferred_language" | "opportunity_tracking_ref" | "opportunity_enquiry_topics", string>>;
 };
 
 const ID = /^[A-Za-z0-9_-]{6,64}$/;
@@ -53,7 +53,9 @@ export function ghlHandoffConfig(
       utm_campaign: field("GHL_FIELD_UTM_CAMPAIGN_ID"),
       ol_tracking_ref: field("GHL_FIELD_TRACKING_REF_ID"),
       preferred_language: field("GHL_FIELD_PREFERRED_LANGUAGE_ID"),
-      opportunity_tracking_ref: field("GHL_OPP_FIELD_TRACKING_REF_ID")
+      opportunity_tracking_ref: field("GHL_OPP_FIELD_TRACKING_REF_ID"),
+      // Code-only "OL Enquiry Topics" on the opportunity. Optional: without the id nothing is sent.
+      opportunity_enquiry_topics: field("GHL_OPP_FIELD_ENQUIRY_TOPICS_ID")
     }
   };
 }

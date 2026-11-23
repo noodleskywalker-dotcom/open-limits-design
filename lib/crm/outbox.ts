@@ -4,6 +4,7 @@
  * without Supabase or GHL. Logs and stored errors contain codes only — no PII.
  */
 import type { CrmStage } from "./enquiry";
+import { encodeSignalField, extractEnquirySignals } from "./enquiry-topics";
 
 export type OutboxLead = {
   id: string;
@@ -15,6 +16,8 @@ export type OutboxLead = {
   locale: string | null;
   utm_campaign: string | null;
   tracking_ref: string | null;
+  /** Code-only topic string for GoHighLevel ("OL Enquiry Topics"). Never the enquiry wording. */
+  enquiry_topics?: string | null;
   crm_stage: CrmStage | null;
   crm_attempts: number;
   ghl_contact_id: string | null;
@@ -44,7 +47,7 @@ export interface GhlPort {
   createOpportunity(input: { contactId: string; stage: CrmStage; name: string; source: string; customFields: { id: string; field_value: string }[] }): Promise<string>;
 }
 
-export type FieldIds = Partial<Record<"project_type" | "lead_source" | "utm_campaign" | "ol_tracking_ref" | "preferred_language" | "opportunity_tracking_ref", string>>;
+export type FieldIds = Partial<Record<"project_type" | "lead_source" | "utm_campaign" | "ol_tracking_ref" | "preferred_language" | "opportunity_tracking_ref" | "opportunity_enquiry_topics", string>>;
 
 /** Retry schedule after the n-th failure. After the last entry the lead goes to NEEDS_REVIEW. */
 export const RETRY_DELAYS_SECONDS = [60, 300, 900, 3600, 3 * 3600, 6 * 3600, 12 * 3600, 24 * 3600] as const;
@@ -73,6 +76,28 @@ export const PROJECT_TYPE_OPTION: Record<string, string> = {
   Construction: "Fit-out / Contracting",
   Other: "Other"
 };
+
+/** Website project types that are themselves a topic (the others say nothing about the question asked). */
+const PROJECT_TYPE_TOPIC: Record<string, string> = { "Interior Design": "INTERIOR_DESIGN", "Furniture Supply": "FURNITURE", "Fit-Out": "CONSTRUCTION", Construction: "CONSTRUCTION" };
+
+/**
+ * What the enquiry is about, as fixed codes: `v1|T:<topics>|P:<pain points>|S:<services>`.
+ * The message is read here, in memory, and only the codes leave this function. Returns null when
+ * there is neither a message nor a project type to classify.
+ */
+export function enquiryTopicsFor(input: { message: string | null; projectType: string | null }): string | null {
+  const text = (input.message ?? "").trim();
+  const fromType = input.projectType ? PROJECT_TYPE_TOPIC[input.projectType] : undefined;
+  if (!text && !fromType) return null;
+  const signals = extractEnquirySignals(text);
+  return encodeSignalField({ ...signals, topics: [...new Set([...signals.topics, ...(fromType ? [fromType] : [])])].sort() });
+}
+
+/** Custom fields set on the NEW opportunity. An existing contact or opportunity is never modified. */
+function opportunityFields(lead: OutboxLead, ids: FieldIds) {
+  const values: [keyof FieldIds, string | null | undefined][] = [["opportunity_tracking_ref", lead.tracking_ref], ["opportunity_enquiry_topics", lead.enquiry_topics]];
+  return values.flatMap(([key, value]) => (ids[key] && value ? [{ id: ids[key] as string, field_value: value }] : []));
+}
 
 function customFields(lead: OutboxLead, ids: FieldIds) {
   const values: [keyof FieldIds, string | null][] = [
@@ -118,8 +143,8 @@ export async function processOutbox(
             stage: lead.crm_stage,
             name: `${lead.name} — ${lead.project_type ?? "Website enquiry"}`,
             source,
-            // The opportunity carries attribution even when the contact already existed (contacts are never modified).
-            customFields: options.fieldIds?.opportunity_tracking_ref && lead.tracking_ref ? [{ id: options.fieldIds.opportunity_tracking_ref, field_value: lead.tracking_ref }] : []
+            // The opportunity carries attribution and topic codes even when the contact already existed (contacts are never modified).
+            customFields: opportunityFields(lead, options.fieldIds ?? {})
           }));
         await store.update(lead.id, { ghl_opportunity_id: opportunityId });
       }

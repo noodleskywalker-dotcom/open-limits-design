@@ -2,13 +2,20 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { GhlHandoffClient, ghlControlledTestConfig, ghlHandoffConfig, ghlReadiness } from "./ghl";
-import { processOutbox, type LeadStore, type OutboxLead, type OutboxResult } from "./outbox";
+import { enquiryTopicsFor, processOutbox, type LeadStore, type OutboxLead, type OutboxResult } from "./outbox";
 
 const OUTBOX_COLUMNS =
   "id,name,email,phone,project_type,source,locale,utm_campaign,tracking_ref,crm_stage,crm_attempts,ghl_contact_id,ghl_opportunity_id";
 
+/**
+ * Reduces a lead row to what the outbox needs. The enquiry message is classified here into topic
+ * CODES and then dropped: it never enters the outbox, the logs or GoHighLevel.
+ */
 const pick = (row: Record<string, unknown>) =>
-  Object.fromEntries(OUTBOX_COLUMNS.split(",").map((key) => [key, row[key] ?? null])) as unknown as OutboxLead;
+  ({
+    ...Object.fromEntries(OUTBOX_COLUMNS.split(",").map((key) => [key, row[key] ?? null])),
+    enquiry_topics: enquiryTopicsFor({ message: typeof row.message === "string" ? row.message : null, projectType: typeof row.project_type === "string" ? row.project_type : null })
+  }) as unknown as OutboxLead;
 
 export function supabaseLeadStore(supabase: SupabaseClient): LeadStore {
   return {
@@ -41,7 +48,7 @@ export function controlledTestLeadStore(supabase: SupabaseClient, now: () => Dat
       const at = now();
       const { data, error } = await supabase
         .from("leads")
-        .select(`${OUTBOX_COLUMNS},crm_next_attempt_at,crm_lease_until`)
+        .select(`${OUTBOX_COLUMNS},message,crm_next_attempt_at,crm_lease_until`)
         .eq("crm_status", "PENDING")
         .like("email", "ol-ghl-test-%@example.com")
         .like("name", "TEST %")
