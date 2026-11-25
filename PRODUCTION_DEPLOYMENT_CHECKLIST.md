@@ -67,3 +67,10 @@ Status as of 2026-11-22 (evening). **Deployed**: production = `open-limits-desig
 - The field is written only on a NEW opportunity. Existing contacts and opportunities are never modified.
 - Tests: `tests/crm/enquiry-topics.test.ts` (one topic, several, Arabic, English, bilingual, no topic, no PII, duplicate, retry).
 - Rollback: remove the Vercel variable (topics stop being sent) or promote the previous deployment.
+- **PROMOTED 2026-11-25** on the owner's authorization ("subject to fresh safety and regression checks"). Production is now `open-limits-design-mij0rjfca` (this commit, `03ac37a`).
+  - Fresh checks before promoting: worktree clean at `03ac37a`; only the 7 topic-feed files differ from `main` (`ac9b68e`); `npm run test:crm` 61/61; `tsc` 0; ESLint clean on the changed files.
+  - Live comparison of the previous production build (`ofar2bexx`) and the candidate: identical status codes on `/`, `/contact`, `/privacy`, `/about`, `/services`, `/projects` (200), `/book` (404), `/api/admin/health`, `/api/admin/leads`, `/api/crm/handoff` (401), and an empty enquiry is refused (400) on both.
+  - After promoting: the production alias serves `mij0rjfca`; the same checks pass.
+  - **Rollback:** `vercel promote open-limits-design-ofar2bexx-openlimits.vercel.app --scope openlimits` (previous production, no topic codes).
+  - **Before anyone pushes `main`:** fast-forward `main` to `03ac37a`, or the Git integration will deploy `main` without the topic feed.
+  - DNS and the main domain were not touched: `openlimitsdesign.com` still serves the GoDaddy WordPress site.
