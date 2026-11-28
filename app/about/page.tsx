@@ -3,7 +3,7 @@ import OfficeLocation from "@/components/location/OfficeLocation";
 import { getCompanyProfile, getServices, getTeamMembers } from "@/lib/cms/queries";
 import { resolveImageUrl } from "@/lib/cms/types";
 
-export const metadata = { title: "About — Open Limits Design" };
+export const metadata = { title: "About — Open Limits Design", alternates: { canonical: "/about" } };
 
 export default async function AboutPage() {
   const [company, services, team] = await Promise.all([

@@ -1,7 +1,7 @@
 import { getTeamMembers } from "@/lib/cms/queries";
 import { resolveImageUrl } from "@/lib/cms/types";
 
-export const metadata = { title: "Team — Open Limits Design" };
+export const metadata = { title: "Team — Open Limits Design", alternates: { canonical: "/team" } };
 
 export default async function TeamPage() {
   const team = await getTeamMembers();

@@ -2,6 +2,8 @@ import HomeExperience from "@/components/home/HomeExperience";
 import { getCompanyProfile, getIntroSettings, getShowroomSections } from "@/lib/cms/queries";
 import { resolveImageUrl } from "@/lib/cms/types";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export const revalidate = 60;
 
 export default async function HomePage() {

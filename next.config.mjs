@@ -13,6 +13,21 @@ const nextConfig = {
       bodySizeLimit: "50mb"
     }
   },
+  // Baseline security headers on every response. (No Content-Security-Policy yet: the 3D showroom,
+  // the AI assistant and the GoHighLevel handoff load third-party code that a CSP must list first.)
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" }
+        ]
+      }
+    ];
+  },
   // Permanent redirects for every URL the old WordPress site (openlimitsdesign.com) lists in its sitemaps,
   // so links and search results keep working after the domain moves to this site.
   async redirects() {

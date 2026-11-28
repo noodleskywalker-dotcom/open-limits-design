@@ -1,7 +1,7 @@
 import { getServices } from "@/lib/cms/queries";
 import { resolveImageUrl } from "@/lib/cms/types";
 
-export const metadata = { title: "Services — Open Limits Design" };
+export const metadata = { title: "Services — Open Limits Design", alternates: { canonical: "/services" } };
 
 export default async function ServicesPage() {
   const services = await getServices();

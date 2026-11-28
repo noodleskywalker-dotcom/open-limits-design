@@ -5,7 +5,8 @@ export const revalidate = 60;
 
 export const metadata = {
   title: "Location — Open Limits Design",
-  description: "Visit the Open Limits Design studio in Lusail, Qatar."
+  description: "Visit the Open Limits Design studio in Lusail, Qatar.",
+  alternates: { canonical: "/location" }
 };
 
 export default async function LocationPage() {

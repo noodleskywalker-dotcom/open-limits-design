@@ -4,12 +4,21 @@ import AIAssistant from "@/components/ai/AIAssistant";
 import SiteHeader from "@/components/layout/SiteHeader";
 import AttributionCapture from "@/components/crm/AttributionCapture";
 import { LEGACY_LOGO_URL } from "@/lib/cms/legacy-images";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Open Limits Design — Luxury Architecture, Interiors & Furniture",
   description:
     "Luxury architecture, interior design, and bespoke furniture studio. Book a meeting with our CEO.",
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: "Open Limits Design — Luxury Architecture, Interiors & Furniture",
+    description: "Luxury architecture, interior design, and bespoke furniture studio in Qatar.",
+    images: [{ url: LEGACY_LOGO_URL, alt: SITE_NAME }]
+  },
   icons: {
     icon: LEGACY_LOGO_URL,
     apple: LEGACY_LOGO_URL

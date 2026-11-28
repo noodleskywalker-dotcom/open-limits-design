@@ -1,6 +1,6 @@
 import BookingCalendar from "@/components/booking/BookingCalendar";
 
-export const metadata = { title: "Book a Meeting with the CEO — Open Limits Design" };
+export const metadata = { title: "Book a Meeting with the CEO — Open Limits Design", alternates: { canonical: "/book-meeting-with-ceo" } };
 
 export default function BookMeetingPage() {
   return (

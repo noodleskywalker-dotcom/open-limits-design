@@ -29,6 +29,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: `/furniture/${item.slug}` },
     openGraph: heroImage
       ? {
           title,

@@ -12,7 +12,8 @@ const PRIVACY_NOTICE_UPDATED = "22 November 2026";
 
 export const metadata = {
   title: "Privacy Notice — Open Limits Design",
-  description: "How Open Limits Design collects, uses and protects the details you share through our website."
+  description: "How Open Limits Design collects, uses and protects the details you share through our website.",
+  alternates: { canonical: "/privacy" }
 };
 
 export default function PrivacyPage() {

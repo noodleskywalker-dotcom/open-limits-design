@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getProjects } from "@/lib/cms/queries";
 import { resolveImageUrl } from "@/lib/cms/types";
 
-export const metadata = { title: "Projects — Open Limits Design" };
+export const metadata = { title: "Projects — Open Limits Design", alternates: { canonical: "/projects" } };
 
 export default async function ProjectsPage() {
   const projects = await getProjects();

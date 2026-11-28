@@ -1,7 +1,7 @@
 import { getMaterials } from "@/lib/cms/queries";
 import { resolveImageUrl } from "@/lib/cms/types";
 
-export const metadata = { title: "Material Library — Open Limits Design" };
+export const metadata = { title: "Material Library — Open Limits Design", alternates: { canonical: "/materials" } };
 
 export default async function MaterialsPage() {
   const materials = await getMaterials();

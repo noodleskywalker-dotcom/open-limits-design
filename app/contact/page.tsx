@@ -3,7 +3,7 @@ import ContactForm from "@/components/contact/ContactForm";
 import OfficeLocation from "@/components/location/OfficeLocation";
 import { getCompanyProfile, getServices } from "@/lib/cms/queries";
 
-export const metadata = { title: "Contact — Open Limits Design" };
+export const metadata = { title: "Contact — Open Limits Design", alternates: { canonical: "/contact" } };
 
 export default async function ContactPage() {
   const [company, services] = await Promise.all([getCompanyProfile(), getServices()]);

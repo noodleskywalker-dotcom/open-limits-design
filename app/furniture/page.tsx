@@ -1,7 +1,7 @@
 import FurnitureCatalog from "@/components/furniture/FurnitureCatalog";
 import { getFurnitureItems } from "@/lib/cms/queries";
 
-export const metadata = { title: "Furniture — Open Limits Design" };
+export const metadata = { title: "Furniture — Open Limits Design", alternates: { canonical: "/furniture" } };
 
 export default async function FurniturePage() {
   const items = await getFurnitureItems();

@@ -1,6 +1,26 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProjectBySlug } from "@/lib/cms/queries";
 import { resolveImageUrl } from "@/lib/cms/types";
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+  if (!project) return { title: "Projects — Open Limits Design" };
+  const title = `${project.title} — Open Limits Design`;
+  const description = project.description?.slice(0, 160) || `${project.title}, a project by Open Limits Design.`;
+  const cover = resolveImageUrl(project.featured_image, project.cover_image_url);
+  return {
+    title,
+    description,
+    alternates: { canonical: `/projects/${project.slug ?? slug}` },
+    openGraph: cover ? { title, description, images: [{ url: cover, alt: project.title }] } : { title, description }
+  };
+}
 
 export default async function ProjectDetailPage({
   params
