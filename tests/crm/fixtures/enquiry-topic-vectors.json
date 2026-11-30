@@ -1,0 +1,50 @@
+[
+  {
+    "text": "How much does a villa design cost?",
+    "expected": "v1|T:VILLA_DESIGN,VILLA_DESIGN_COST|P:|S:"
+  },
+  {
+    "text": "I want to renovate my majlis with new lighting and a bigger kitchen.",
+    "expected": "v1|T:KITCHEN,LIGHTING,MAJLIS,RENOVATION|P:|S:RENOVATION"
+  },
+  {
+    "text": "كم تكلفة تصميم فيلا جديدة في لوسيل؟ وكم المدة؟",
+    "expected": "v1|T:PROJECT_TIMELINE,VILLA_DESIGN,VILLA_DESIGN_COST|P:|S:NEW_BUILD"
+  },
+  {
+    "text": "أريد تجديد المجلس مع إضاءة جديدة",
+    "expected": "v1|T:LIGHTING,MAJLIS,RENOVATION|P:|S:RENOVATION"
+  },
+  {
+    "text": "Hello, مرحبا. I need interior design for my apartment, كم السعر؟",
+    "expected": "v1|T:APARTMENT_INTERIOR,INTERIOR_DESIGN,INTERIOR_DESIGN_COST|P:|S:"
+  },
+  {
+    "text": "Hello, please contact me.",
+    "expected": "v1|T:|P:|S:"
+  },
+  {
+    "text": "My name is Fixture Person, call me on +974 5550 1234, fixture.person@example.invalid. I want a majlis.",
+    "expected": "v1|T:CONSULTATION,MAJLIS|P:|S:"
+  },
+  {
+    "text": "Do you do design and build, turnkey? Our previous contractor left and it is urgent.",
+    "expected": "v1|T:CONSTRUCTION,DESIGN_AND_BUILD|P:CONTRACTOR_RELIABILITY,TIMELINE_CONCERN,TURNKEY_NEED|S:DESIGN_AND_BUILD"
+  },
+  {
+    "text": "We would like to decorate and separate the rooms beautifully.",
+    "expected": "v1|T:INTERIOR_DESIGN|P:|S:"
+  },
+  {
+    "text": "Need shop drawings and technical drawings for landscaping.",
+    "expected": "v1|T:LANDSCAPING,TECHNICAL_DRAWINGS|P:|S:"
+  },
+  {
+    "text": "What are the steps and how long does the process take?",
+    "expected": "v1|T:DESIGN_PROCESS,PROJECT_TIMELINE|P:|S:"
+  },
+  {
+    "text": "",
+    "expected": "v1|T:|P:|S:"
+  }
+]

@@ -58,3 +58,19 @@ Status as of 2026-11-22 (evening). **Deployed**: production = `open-limits-desig
 - **Code:** `vercel promote open-limits-design-n52kq7ndi-openlimits.vercel.app` (previous production, handoff gate closed in code) — instant. Older: `894gp9lnn` (pre-release).
 - **Database:** every migration is additive (new columns, functions, policies). To revert access rules, recreate the old policies from `catalog.json` in the backup (`policies` section). Data restore, if ever needed: `rebuild_validate.mjs` shows the row JSON loads cleanly via `json_populate_recordset`; restore only the affected table after a fresh backup. Never DROP/TRUNCATE without owner approval.
 - **Sign-up:** set `enable_signup = true` in the pulled config and `supabase config push` (or Dashboard → Auth → Providers).
+
+## Enquiry topic codes to GoHighLevel (2026-11-23)
+
+- Approved by the owner on 2026-11-23: send privacy-safe topic CODES (never the enquiry text) to GoHighLevel.
+- GoHighLevel opportunity field "OL Enquiry Topics" (TEXT), id `zYRsizpR57z544eN9JYw`. Vercel production variable: `GHL_OPP_FIELD_ENQUIRY_TOPICS_ID`. Without the variable nothing is sent.
+- The message is classified in memory at handoff (`lib/crm/enquiry-topics.ts`, generated from Growth OS) and dropped; it stays in Supabase only. No database change.
+- The field is written only on a NEW opportunity. Existing contacts and opportunities are never modified.
+- Tests: `tests/crm/enquiry-topics.test.ts` (one topic, several, Arabic, English, bilingual, no topic, no PII, duplicate, retry).
+- Rollback: remove the Vercel variable (topics stop being sent) or promote the previous deployment.
+- **PROMOTED 2026-11-25** on the owner's authorization ("subject to fresh safety and regression checks"). Production is now `open-limits-design-mij0rjfca` (this commit, `03ac37a`).
+  - Fresh checks before promoting: worktree clean at `03ac37a`; only the 7 topic-feed files differ from `main` (`ac9b68e`); `npm run test:crm` 61/61; `tsc` 0; ESLint clean on the changed files.
+  - Live comparison of the previous production build (`ofar2bexx`) and the candidate: identical status codes on `/`, `/contact`, `/privacy`, `/about`, `/services`, `/projects` (200), `/book` (404), `/api/admin/health`, `/api/admin/leads`, `/api/crm/handoff` (401), and an empty enquiry is refused (400) on both.
+  - After promoting: the production alias serves `mij0rjfca`; the same checks pass.
+  - **Rollback:** `vercel promote open-limits-design-ofar2bexx-openlimits.vercel.app --scope openlimits` (previous production, no topic codes).
+  - **Before anyone pushes `main`:** fast-forward `main` to `03ac37a`, or the Git integration will deploy `main` without the topic feed.
+  - DNS and the main domain were not touched: `openlimitsdesign.com` still serves the GoDaddy WordPress site.
