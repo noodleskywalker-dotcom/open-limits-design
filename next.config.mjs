@@ -47,7 +47,11 @@ const nextConfig = {
       ["/blog-post-title", "/"],
       ["/wp-admin/:path*", "/"],
       ["/wp-login.php", "/"],
-      ["/feed", "/"]
+      ["/feed", "/"],
+      // Yoast sitemap addresses already submitted to search engines
+      ["/sitemap_index.xml", "/sitemap.xml"],
+      ["/page-sitemap.xml", "/sitemap.xml"],
+      ["/post-sitemap.xml", "/sitemap.xml"]
     ];
     return map.map(([source, destination]) => ({ source, destination, permanent: true }));
   }
