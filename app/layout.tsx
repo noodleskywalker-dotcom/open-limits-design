@@ -3,6 +3,7 @@ import Link from "next/link";
 import AIAssistant from "@/components/ai/AIAssistant";
 import SiteHeader from "@/components/layout/SiteHeader";
 import AttributionCapture from "@/components/crm/AttributionCapture";
+import StructuredData from "@/components/seo/StructuredData";
 import { LEGACY_LOGO_URL } from "@/lib/cms/legacy-images";
 import { SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -14,7 +15,6 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   openGraph: {
     type: "website",
-    url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_US",
     title: SITE_TITLE,
@@ -41,6 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
+        <StructuredData />
         <AttributionCapture />
         <SiteHeader />
         {children}
